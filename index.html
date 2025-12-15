@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phần mềm KSNK - TTYT Tam Nông</title>
+    <style>
+        /* --- CẤU HÌNH GIAO DIỆN (THEME XANH TAM NÔNG) --- */
+        :root {
+            --primary-color: #008542; /* Màu xanh đậm giống logo */
+            --header-gradient: linear-gradient(135deg, #008542, #005c2e);
+            --bg-color: #f2f9f4;      /* Nền xanh rất nhạt */
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--header-gradient);
+            color: var(--white);
+            padding: 30px 15px 40px 15px;
+            text-align: center;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        /* Khu vực Logo */
+        .logo-area {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px auto;
+            border-radius: 50%;
+            background: white;
+            padding: 2px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            margin: 8px 0 0 0;
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        /* Ô TÌM KIẾM */
+        .search-wrapper {
+            margin-top: -25px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        #searchInput:focus {
+            box-shadow: 0 4px 20px rgba(0, 133, 66, 0.25);
+        }
+
+        /* DANH SÁCH LIÊN KẾT */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 15px 60px 15px;
+        }
+
+        .grid-links {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 15px;
+        }
+
+        /* Màn hình máy tính: 2 cột */
+        @media (min-width: 768px) {
+            .grid-links { grid-template-columns: 1fr 1fr; }
+            h1 { font-size: 1.6rem; }
+            .logo-area { width: 120px; height: 120px; }
+        }
+
+        /* THIẾT KẾ THẺ (CARD) */
+        .link-card {
+            background-color: var(--white);
+            padding: 18px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 20px rgba(0, 133, 66, 0.15);
+            background-color: #fafffc;
+        }
+
+        .card-icon {
+            font-size: 26px;
+            margin-right: 15px;
+            min-width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e0f2e9; 
+            border-radius: 12px;
+            color: var(--primary-color);
+        }
+
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.3;
+            margin-bottom: 3px;
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+        }
+
+        .no-result {
+            text-align: center;
+            color: #777;
+            display: none;
+            margin-top: 30px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo-area">
+            <img src="logo.jpg" alt="Logo TTYT Tam Nông" class="logo-img">
+        </div>
+        <h1>PHẦN MỀM PHỤC VỤ CÔNG TÁC<br>KIỂM SOÁT NHIỄM KHUẨN BỆNH VIỆN</h1>
+        <h2>Trung tâm Y tế khu vực Tam Nông</h2>
+    </div>
+
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="🔍 Nhập tên biểu mẫu cần tìm...">
+    </div>
+
+    <div class="container">
+        <div class="grid-links" id="linkContainer">
+            </div>
+        <div class="no-result" id="noResult">Không tìm thấy biểu mẫu nào phù hợp!</div>
+    </div>
+
+    <div class="footer">
+        &copy; 2024 Khoa Kiểm soát nhiễm khuẩn - TTYT Tam Nông<br>
+        Hệ thống tra cứu biểu mẫu trực tuyến
+    </div>
+
+    <script>
+        /* ===============================================================
+           KHU VỰC DỮ LIỆU BIỂU MẪU
+           =============================================================== */
+        const danhSachBieuMau = [
+            { 
+                name: "Bảng kiểm Khảo sát Rửa tay NVYT", 
+                tag: "Vệ sinh tay",
+                icon: "🧴", 
+                url: "https://tally.so/r/w2zVLM" 
+            },
+            { 
+                name: "Phiếu giám sát Tuân thủ Vệ sinh tay", 
+                tag: "Vệ sinh tay",
+                icon: "👏", 
+                url: "https://tally.so/r/nGj0aZ" 
+            },
+            { 
+                name: "Bảng kiểm Giám sát Nhiễm khuẩn vết mổ", 
+                tag: "Ngoại khoa",
+                icon: "🩹", 
+                url: "https://tally.so/r/wgXWDD" 
+            },
+            { 
+                name: "Bảng kiểm Thực hành Thay băng", 
+                tag: "Chăm sóc vết thương",
+                icon: "✂️", 
+                url: "https://tally.so/r/PddNKd" 
+            },
+            { 
+                name: "Giám sát Thực hành Chăm sóc Thông tiểu", 
+                tag: "Thủ thuật",
+                icon: "🚽", 
+                url: "https://tally.so/r/688GRN" 
+            },
+            { 
+                name: "Giám sát Thực hành Phòng Viêm phổi thở máy", 
+                tag: "Hồi sức tích cực",
+                icon: "🫁", 
+                url: "https://tally.so/r/3xkr65" 
+            },
+            { 
+                name: "Bảng kiểm Đánh giá Bệnh nhân đặt Catheter", 
+                tag: "Xâm lấn",
+                icon: "💉", 
+                url: "https://tally.so/r/WOO6GL" 
+            },
+            { 
+                name: "Giám sát đặt Catheter trung tâm phòng ngừa NKBV", 
+                tag: "Quy trình kỹ thuật cao",
+                icon: "🩺", 
+                url: "https://tally.so/r/b55J7e" 
+            },
+            { 
+                name: "Nội dung kiểm tra Kiểm soát nhiễm khuẩn", 
+                tag: "Danh sách kiểm tra",
+                icon: "📋", 
+                url: "https://script.google.com/macros/s/AKfycbwZAbGI6G2tqcS0sD86IHyUOWunIz_B18aXDAZS8VIXfwY7jvNoOBQZn_7m_sIPKDauZg/exec" 
+            },
+            { 
+                name: "Báo cáo tổng hợp về Kiểm soát nhiễm khuẩn", 
+                tag: "TTYT Tam Nông - NotebookLM",
+                icon: "📑", 
+                url: "https://notebooklm.google.com/notebook/fad554d9-80e4-478a-90d3-2efa8cfaac02?authuser=4" 
+            },
+            /* --- MỚI THÊM: BẢNG KIỂM THẬN --- */
+            { 
+                name: "Bảng kiểm thận", 
+                tag: "Đánh giá chuyên khoa",
+                icon: "⚕️", 
+                url: "https://tally.so/r/ODaxE8" 
+            }
+        ];
+
+        /* ===============================================================
+           XỬ LÝ HIỂN THỊ VÀ TÌM KIẾM
+           =============================================================== */
+        const container = document.getElementById('linkContainer');
+        const searchInput = document.getElementById('searchInput');
+        const noResult = document.getElementById('noResult');
+
+        function removeVietnameseTones(str) {
+            str = str.replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g,"a"); 
+            str = str.replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g,"e"); 
+            str = str.replace(/ì|í|ị|ỉ|ĩ/g,"i"); 
+            str = str.replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g,"o"); 
+            str = str.replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g,"u"); 
+            str = str.replace(/ỳ|ý|ỵ|ỷ|ỹ/g,"y"); 
+            str = str.replace(/đ/g,"d");
+            str = str.replace(/À|Á|Ạ|Ả|Ã|Â|Ầ|Ấ|Ậ|Ẩ|Ẫ|Ă|Ằ|Ắ|Ặ|Ẳ|Ẵ/g, "A");
+            str = str.replace(/È|É|Ẹ|Ẻ|Ẽ|Ê|Ề|Ế|Ệ|Ể|Ễ/g, "E");
+            str = str.replace(/Ì|Í|Ị|Ỉ|Ĩ/g, "I");
+            str = str.replace(/Ò|Ó|Ọ|Ỏ|Õ|Ô|Ồ|Ố|Ộ|Ổ|Ỗ|Ơ|Ờ|Ớ|Ợ|Ở|Ỡ/g, "O");
+            str = str.replace(/Ù|Ú|Ụ|Ủ|Ũ|Ư|Ừ|Ứ|Ự|Ử|Ữ/g, "U");
+            str = str.replace(/Ỳ|Ý|Ỵ|Ỷ|Ỹ/g, "Y");
+            str = str.replace(/Đ/g, "D");
+            return str;
+        }
+
+        function renderLinks(data) {
+            container.innerHTML = ''; 
+            
+            if (data.length === 0) {
+                noResult.style.display = 'block';
+                return;
+            } else {
+                noResult.style.display = 'none';
+            }
+
+            data.forEach(item => {
+                const linkElement = document.createElement('a');
+                linkElement.className = 'link-card';
+                linkElement.href = item.url;
+                linkElement.target = '_blank'; 
+
+                linkElement.innerHTML = `
+                    <div class="card-icon">${item.icon}</div>
+                    <div class="card-info">
+                        <div class="card-title">${item.name}</div>
+                        <div class="card-tag">${item.tag}</div>
+                    </div>
+                `;
+                container.appendChild(linkElement);
+            });
+        }
+
+        renderLinks(danhSachBieuMau);
+
+        searchInput.addEventListener('input', (e) => {
+            const keyword = removeVietnameseTones(e.target.value.trim().toLowerCase());
+            const filteredData = danhSachBieuMau.filter(item => {
+                const nameNorm = removeVietnameseTones(item.name.toLowerCase());
+                const tagNorm = removeVietnameseTones(item.tag.toLowerCase());
+                return nameNorm.includes(keyword) || tagNorm.includes(keyword);
+            });
+            renderLinks(filteredData);
+        });
+    </script>
+</body>
+</html>
